@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de Celulares</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h1>📱 Tienda de Celulares</h1>
+    <a href="{{ url_for('carrito') }}">🛒 Ver Carrito ({{ session.get('carrito')|length if session.get('carrito') else 0 }})</a>
+    <a href="{{ url_for('admin') }}">⚙️ Administrar</a>
+    <hr>
+
+    <div class="productos">
+        {% for producto in productos %}
+        <div class="producto">
+            <img src="{{ producto.imagen }}" alt="{{ producto.modelo }}">
+            <h3>{{ producto.marca }} {{ producto.modelo }}</h3>
+            <p><b>Precio:</b> S/.{{ producto.precio }}</p>
+            <p>{{ producto.caracteristicas }}</p>
+            <a href="{{ url_for('agregar_carrito', id=producto.id) }}" class="btn">🛒 Agregar al carrito</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

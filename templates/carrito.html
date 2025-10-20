@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito de Compras</title>
+</head>
+<body>
+    <h1>🛒 Carrito de Compras</h1>
+    <a href="{{ url_for('index') }}">🏠 Seguir Comprando</a>
+    <a href="{{ url_for('vaciar_carrito') }}">🗑️ Vaciar Carrito</a>
+    <hr>
+
+    {% if carrito %}
+    <table border="1">
+        <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Precio</th>
+        </tr>
+        {% for item in carrito %}
+        <tr>
+            <td>{{ item.marca }}</td>
+            <td>{{ item.modelo }}</td>
+            <td>S/.{{ item.precio }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Total: S/.{{ total }}</h3>
+    <button>💳 Comprar</button>
+    {% else %}
+    <p>Tu carrito está vacío.</p>
+    {% endif %}
+</body>
+</html>

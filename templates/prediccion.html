@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de Venta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h1 class="text-center mb-4">🤖 Predicción de Venta de Celulares</h1>
+
+    <form method="POST" class="p-4 bg-white border rounded shadow-sm">
+        <div class="row mb-3">
+            <div class="col">
+                <label>Batería (mAh)</label>
+                <input type="number" step="any" name="battery_power" class="form-control" required>
+            </div>
+            <div class="col">
+                <label>RAM (MB)</label>
+                <input type="number" step="any" name="ram" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col">
+                <label>Memoria Interna (GB)</label>
+                <input type="number" step="any" name="int_memory" class="form-control" required>
+            </div>
+            <div class="col">
+                <label>Cámara (MP)</label>
+                <input type="number" step="any" name="pc" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col">
+                <label>Resolución (Alto px)</label>
+                <input type="number" step="any" name="px_height" class="form-control" required>
+            </div>
+            <div class="col">
+                <label>Resolución (Ancho px)</label>
+                <input type="number" step="any" name="px_width" class="form-control" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">🔮 Predecir</button>
+    </form>
+
+    {% if mensaje %}
+    <div class="alert alert-info text-center mt-4">{{ mensaje }}</div>
+    {% endif %}
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('admin') }}" class="btn btn-secondary">⬅️ Volver al Panel</a>
+    </div>
+</div>
+</body>
+</html>
